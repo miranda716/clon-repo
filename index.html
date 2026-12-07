@@ -196,13 +196,63 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display
 footer nav{display:flex;gap:6px;color:var(--fg2)}
 footer nav a:hover{color:var(--fg)}
 .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:12px}
-.pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.08);font:400 12px var(--mono);color:var(--muted);max-width:calc(100vw - 24px)}
-.pill button,.pill a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;color:var(--fg2);white-space:nowrap}
-.pill button:hover,.pill a:hover{background:var(--hover);color:var(--fg)}
-.pill kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
-.pill .sep{width:1px;height:16px;background:var(--line)}
-.pill .search{min-width:0}
-@media(max-width:520px){.pill .search span{display:none}}
+/* ---------- barra flotante ---------- */
+.pill{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.10);width:min(440px,calc(100vw - 24px))}
+.pill .search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:999px;color:var(--muted);font-size:14px;text-align:left}
+.pill .search svg{width:18px;height:18px;flex:none}
+.pill .search .ph{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill kbd,.kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--card);color:var(--muted)}
+.pill .sep{width:1px;height:20px;background:var(--line);flex:none}
+.pill .icon-btn{width:34px;height:34px;flex:none}
+.pill .icon-btn svg{width:18px;height:18px}
+@media(max-width:520px){.pill kbd{display:none}}
+
+/* ---------- ventanas (paleta y nota) ---------- */
+.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s linear .15s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .15s,visibility 0s}
+.sheet{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.25);transform:translateY(8px) scale(.985);transition:transform .15s}
+.ov.open .sheet{transform:none}
+html.dark .sheet{background:#111}
+
+.palette{max-width:600px;overflow:hidden;display:flex;flex-direction:column}
+.plist{max-height:min(420px,52vh);overflow-y:auto;padding:10px 10px 8px;overscroll-behavior:contain}
+.pgroup{padding:10px 10px 6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pitem{display:flex;align-items:center;gap:14px;width:100%;padding:8px 10px;border-radius:12px;font-size:15px;color:var(--fg2);text-align:left;border:1px solid transparent}
+.pitem .ib{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--fg2)}
+.pitem .ib svg{width:17px;height:17px}
+.pitem .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .ent{display:none}
+.pitem.sel{background:var(--card);border-color:var(--line);color:var(--fg);font-weight:500}
+.pitem.sel .ib{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pitem.sel .ent{display:inline-block}
+.pempty{padding:34px 16px;text-align:center;font-size:14px;color:var(--muted)}
+.pbar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.pbar svg{width:18px;height:18px;color:var(--muted);flex:none}
+.pbar input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 15px var(--sans);color:var(--fg)}
+.pbar input::placeholder{color:var(--muted)}
+
+.note{max-width:600px;padding:24px 24px 22px}
+.note-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.note-head h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.note-head p{margin-top:4px;font-size:14px;color:var(--fg2)}
+.note-head .acts{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--fg2)}
+.chip:hover{background:var(--hover);color:var(--fg)}
+.chip svg{width:15px;height:15px}
+.note input,.note textarea{display:block;width:100%;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);padding:14px 18px;font:400 15px var(--sans);outline:0;transition:border-color .15s}
+.note input:focus,.note textarea:focus{border-color:var(--muted)}
+.note input::placeholder,.note textarea::placeholder{color:var(--muted)}
+.note textarea{margin-top:14px;height:110px;resize:none}
+.note-foot{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.note-foot a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--fg2)}
+.note-foot a:hover{color:var(--fg)}
+.note-foot a svg,.send svg{width:14px;height:14px}
+.send{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:12px;background:#9a9a9a;color:#fff;font-weight:600;font-size:15px;cursor:not-allowed;transition:background .15s,transform .1s}
+.send.ready{background:var(--btn-bg);color:var(--btn-fg);cursor:pointer}
+.send.ready:active{transform:scale(.97)}
+
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,8px);z-index:120;padding:9px 16px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){
   .track{animation:none}
@@ -434,14 +484,54 @@ footer nav a:hover{color:var(--fg)}
 </div>
 </main>
 
-<!-- barra flotante inferior (solo visual) -->
+<!-- barra flotante inferior -->
 <div class="pill" role="toolbar" aria-label="Barra rápida">
-  <button type="button" id="pillTheme"><span id="pillThemeTxt">luces apagadas</span></button>
+  <button type="button" class="search" id="openPalette" aria-label="Abrir buscador (Ctrl o ⌘ + K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="ph" id="ph">Buscar en el portafolio…</span>
+    <kbd>⌘K</kbd>
+  </button>
   <span class="sep"></span>
-  <button type="button" class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar en el portafolio…</span><kbd>⌘K</kbd></button>
-  <span class="sep"></span>
-  <a href="#education">/me</a>
+  <button type="button" class="icon-btn" id="pillAbout" aria-label="Acerca de mí" title="Acerca de mí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+  <button type="button" class="icon-btn" id="pillCal" aria-label="Agendar una reunión (solo visual)" title="Agendar una reunión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></button>
+  <button type="button" class="icon-btn" id="pillMail" aria-label="Enviar un mensaje" title="Enviar un mensaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
 </div>
+
+<!-- Paleta de comandos / buscador -->
+<div class="ov" id="paletteOv" aria-hidden="true">
+  <div class="sheet palette" role="dialog" aria-modal="true" aria-label="Buscador de comandos">
+    <div class="plist" id="plist" role="listbox"></div>
+    <div class="pbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="pinput" type="text" placeholder="Escribe un comando o busca…" autocomplete="off" spellcheck="false" aria-label="Buscar">
+      <span class="kbd">ESC</span>
+    </div>
+  </div>
+</div>
+
+<!-- Ventana "Enviar una nota" (solo visual: no envía nada) -->
+<div class="ov" id="noteOv" aria-hidden="true">
+  <div class="sheet note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="note-head">
+      <div>
+        <h3 id="noteTitle">Enviar una nota</h3>
+        <p>Llega directo a mi correo personal</p>
+      </div>
+      <div class="acts">
+        <button type="button" class="chip" id="noteCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copiar</span></button>
+        <button type="button" class="icon-btn" id="noteClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <input id="noteWho" type="text" placeholder="Tu correo o @usuario" autocomplete="off">
+    <textarea id="noteMsg" placeholder="Deja una nota corta o una propuesta…"></textarea>
+    <div class="note-foot">
+      <a href="mailto:tu@correo.com">Abrir app de correo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <button type="button" class="send" id="noteSend">Enviar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
@@ -648,7 +738,7 @@ const EXPRESSIONS = {
    El resto de la página (solo visual)
    ========================================================= */
 
-// Tema claro / oscuro
+// Tema claro / oscuro (se expone para que lo use también el buscador)
 (() => {
   const root = document.documentElement;
   const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -656,11 +746,9 @@ const EXPRESSIONS = {
   function apply(dark){
     root.classList.toggle('dark', dark); root.classList.toggle('light', !dark);
     document.getElementById('themeIcon').innerHTML = dark ? moon : sun;
-    document.getElementById('pillThemeTxt').textContent = dark ? 'luces encendidas' : 'luces apagadas';
   }
-  const toggle = () => apply(!root.classList.contains('dark'));
-  document.getElementById('themeBtn').addEventListener('click', toggle);
-  document.getElementById('pillTheme').addEventListener('click', toggle);
+  window.toggleTheme = () => apply(!root.classList.contains('dark'));
+  document.getElementById('themeBtn').addEventListener('click', window.toggleTheme);
   apply(matchMedia('(prefers-color-scheme: dark)').matches);
 })();
 
@@ -719,6 +807,176 @@ document.getElementById('emailBtn').addEventListener('click', () => {
   months.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
   months.innerHTML = mHtml;
   document.getElementById('total').textContent = total.toLocaleString('es');
+})();
+
+/* =========================================================
+   BUSCADOR (paleta de comandos) + VENTANA "ENVIAR UNA NOTA"
+   - Ctrl/⌘ + K abre el buscador. ↑ ↓ navegan, Enter ejecuta, Esc cierra.
+   - Para añadir o cambiar comandos, edita la función getItems().
+   - Los enlaces con href:'#' son de ejemplo: pon tu URL real y se abrirá.
+   - La ventana de nota es solo visual: no envía nada.
+   ========================================================= */
+(() => {
+  const $ = id => document.getElementById(id);
+  const EMAIL = 'tu@correo.com';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior = reduce ? 'auto' : 'smooth';
+
+  const PATH = {
+    home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    folder:'<path d="m10 10.5-2 2.5 2 2.5"/><path d="m14 10.5 2 2.5-2 2.5"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    volx:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+    vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+    copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+    music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+  };
+  const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PATH[k]}</svg>`;
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+  /* ---------- aviso pequeño ---------- */
+  let toastT;
+  function toast(msg){
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  async function copyText(txt, ok){
+    try { await navigator.clipboard.writeText(txt); toast(ok); }
+    catch { toast('No se pudo copiar: ' + txt); }
+  }
+
+  /* ---------- abrir / cerrar ventanas ---------- */
+  let lastFocus = null;
+  function openOv(ov, focusEl){
+    lastFocus = document.activeElement;
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if (focusEl){ focusEl.focus({preventScroll:true}); setTimeout(() => { if (document.activeElement !== focusEl) focusEl.focus({preventScroll:true}); }, 30); }
+  }
+  function closeOv(ov, restore = true){
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+    if (!$('paletteOv').classList.contains('open') && !$('noteOv').classList.contains('open')) document.body.style.overflow = '';
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- comandos ---------- */
+  const scrollTop = () => scrollTo({top:0, behavior});
+  const goTo = sel => { const el = document.querySelector(sel); el ? el.scrollIntoView({behavior, block:'start'}) : scrollTop(); };
+  let soundOn = false;
+  const isDark = () => document.documentElement.classList.contains('dark');
+  const openLink = url => url && url !== '#' ? window.open(url, '_blank', 'noopener') : toast('Enlace de ejemplo: pon aquí tu URL');
+
+  function getItems(){
+    return [
+      {g:'Páginas',  icon:'home',   label:'Inicio',            kw:'home arriba top', run:scrollTop},
+      {g:'Páginas',  icon:'folder', label:'Proyectos',         kw:'projects trabajos', run:() => goTo('#projects')},
+      {g:'Páginas',  icon:'user',   label:'Acerca de mí',      kw:'about me educacion estudios', run:() => goTo('#education')},
+      {g:'Acciones', icon:isDark()?'sun':'moon', label:isDark()?'Cambiar a modo claro':'Cambiar a modo oscuro', kw:'tema theme dark light luces', run:() => window.toggleTheme()},
+      {g:'Acciones', icon:soundOn?'vol':'volx', label:soundOn?'Desactivar sonido de la carita':'Activar sonido de la carita', kw:'audio sound avatar', run:() => { soundOn = !soundOn; toast(soundOn ? 'Sonido activado (solo visual)' : 'Sonido desactivado'); }},
+      {g:'Acciones', icon:'file',   label:'Descargar currículum', kw:'cv resume pdf', run:() => toast('Aquí iría tu currículum')},
+      {g:'Acciones', icon:'mail',   label:'Enviar un mensaje', kw:'nota contacto message email', run:openNote},
+      {g:'Acciones', icon:'cal',    label:'Agendar una reunión', kw:'calendario cita meeting', run:() => toast('Aquí iría tu calendario')},
+      {g:'Acciones', icon:'copy',   label:'Copiar correo',     kw:'email mail', run:() => copyText(EMAIL, 'Correo copiado')},
+      {g:'Acciones', icon:'up',     label:'Subir al inicio',   kw:'scroll top arriba', run:scrollTop},
+      {g:'Explorar', icon:'music',  label:'Actividad de escucha en Spotify', kw:'musica music listening', run:() => toast('Aquí iría tu actividad de Spotify')},
+      {g:'Explorar', icon:'folder', label:'Proyecto: Proyecto Uno', kw:'project', run:() => goTo('#projects')},
+      {g:'Explorar', icon:'folder', label:'Proyecto: Proyecto Dos', kw:'project', run:() => goTo('#projects')},
+      {g:'Redes',    icon:'ext',    label:'Perfil de GitHub',   kw:'github git', run:() => openLink('#')},
+      {g:'Redes',    icon:'ext',    label:'Perfil de LinkedIn', kw:'linkedin', run:() => openLink('#')},
+      {g:'Redes',    icon:'ext',    label:'Perfil de LeetCode', kw:'leetcode', run:() => openLink('#')}
+    ];
+  }
+
+  /* ---------- pintar la lista ---------- */
+  const list = $('plist'), input = $('pinput');
+  let shown = [], sel = 0;
+
+  function render(){
+    const q = norm(input.value.trim());
+    const all = getItems();
+    shown = q ? all.filter(it => norm(it.label + ' ' + (it.kw||'') + ' ' + it.g).includes(q)) : all;
+    if (sel >= shown.length) sel = 0;
+    if (!shown.length){ list.innerHTML = `<div class="pempty">Sin resultados para “${input.value.replace(/</g,'&lt;')}”</div>`; return; }
+    let html = '', last = '';
+    shown.forEach((it, i) => {
+      if (it.g !== last){ html += `<div class="pgroup">${it.g}</div>`; last = it.g; }
+      html += `<button type="button" class="pitem${i===sel?' sel':''}" role="option" data-i="${i}" aria-selected="${i===sel}">
+        <span class="ib">${ic(it.icon)}</span><span class="lb">${it.label}</span><span class="kbd ent">↵ Enter</span></button>`;
+    });
+    list.innerHTML = html;
+  }
+  function setSel(n, scroll = true){
+    if (!shown.length) return;
+    sel = (n + shown.length) % shown.length;
+    list.querySelectorAll('.pitem').forEach(b => {
+      const on = +b.dataset.i === sel;
+      b.classList.toggle('sel', on); b.setAttribute('aria-selected', on);
+      if (on && scroll) b.scrollIntoView({block:'nearest'});
+    });
+  }
+  function run(i){
+    const it = shown[i]; if (!it) return;
+    closeOv($('paletteOv'), false);
+    setTimeout(it.run, 60);
+  }
+
+  function openPalette(){ input.value = ''; sel = 0; render(); openOv($('paletteOv'), input); list.scrollTop = 0; }
+  const closePalette = () => closeOv($('paletteOv'));
+
+  input.addEventListener('input', () => { sel = 0; render(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown'){ e.preventDefault(); setSel(sel + 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); setSel(sel - 1); }
+    else if (e.key === 'Enter'){ e.preventDefault(); run(sel); }
+  });
+  list.addEventListener('mousemove', e => { const b = e.target.closest('.pitem'); if (b && +b.dataset.i !== sel) setSel(+b.dataset.i, false); });
+  list.addEventListener('click', e => { const b = e.target.closest('.pitem'); if (b) run(+b.dataset.i); });
+  $('paletteOv').addEventListener('mousedown', e => { if (e.target === $('paletteOv')) closePalette(); });
+  $('openPalette').addEventListener('click', openPalette);
+
+  /* ---------- ventana de nota ---------- */
+  const who = $('noteWho'), msg = $('noteMsg'), send = $('noteSend');
+  const ready = () => who.value.trim() && msg.value.trim();
+  function syncSend(){ send.classList.toggle('ready', !!ready()); }
+  function openNote(){ openOv($('noteOv'), who); }
+  const closeNote = () => closeOv($('noteOv'));
+  [who, msg].forEach(el => el.addEventListener('input', syncSend));
+  $('noteClose').addEventListener('click', closeNote);
+  $('noteOv').addEventListener('mousedown', e => { if (e.target === $('noteOv')) closeNote(); });
+  $('noteCopy').addEventListener('click', () => copyText(EMAIL, 'Correo copiado'));
+  send.addEventListener('click', () => {
+    if (!ready()) return;
+    // Solo visual: aquí no se envía nada.
+    closeNote(); who.value = ''; msg.value = ''; syncSend();
+    toast('Listo (esto es solo visual, no se envió nada)');
+  });
+
+  /* ---------- barra flotante ---------- */
+  $('pillMail').addEventListener('click', openNote);
+  $('pillAbout').addEventListener('click', () => goTo('#education'));
+  $('pillCal').addEventListener('click', () => toast('Aquí iría tu calendario'));
+
+  /* texto que rota dentro del buscador */
+  const hints = ['Buscar en el portafolio…', '¿qué estás escuchando?', 'Escribe un comando…', 'Prueba: proyectos'];
+  let hi = 0; setInterval(() => { hi = (hi + 1) % hints.length; $('ph').textContent = hints[hi]; }, 3500);
+
+  /* ---------- teclado global ---------- */
+  addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      $('paletteOv').classList.contains('open') ? closePalette() : openPalette();
+    } else if (e.key === 'Escape'){
+      if ($('paletteOv').classList.contains('open')) closePalette();
+      else if ($('noteOv').classList.contains('open')) closeNote();
+    }
+  });
 })();
 </script>
 </body>
