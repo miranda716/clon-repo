@@ -206,11 +206,15 @@ footer nav a:hover{color:var(--fg)}
 .pill .icon-btn{width:34px;height:34px;flex:none}
 .pill .icon-btn svg{width:18px;height:18px}
 @media(max-width:520px){.pill kbd{display:none}}
+.pill{transition:opacity .15s,transform .18s}
+body.overlay-on .pill{opacity:0;pointer-events:none;transform:translate(-50%,14px)}
 
 /* ---------- ventanas (paleta y nota) ---------- */
-.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s linear .15s}
+.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px 20px;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s linear .15s}
 .ov.open{opacity:1;visibility:visible;transition:opacity .15s,visibility 0s}
-.sheet{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.25);transform:translateY(8px) scale(.985);transition:transform .15s}
+.ov.dock{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ov.center{align-items:center;padding:16px}
+.sheet{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.25);transform:translateY(16px) scale(.985);transition:transform .18s ease-out}
 .ov.open .sheet{transform:none}
 html.dark .sheet{background:#111}
 
@@ -250,6 +254,44 @@ html.dark .sheet{background:#111}
 .send{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:12px;background:#9a9a9a;color:#fff;font-weight:600;font-size:15px;cursor:not-allowed;transition:background .15s,transform .1s}
 .send.ready{background:var(--btn-bg);color:var(--btn-fg);cursor:pointer}
 .send.ready:active{transform:scale(.97)}
+
+/* ---------- calendario (solo visual) ---------- */
+:root{--cell:#E5E7EB}
+html.dark{--cell:#1e1e1e}
+.cal{max-width:700px;max-height:min(92vh,900px);display:flex;flex-direction:column;overflow:hidden}
+.cal-head{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--card);flex:none}
+.cal-av{width:60px;height:60px;flex:none;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 20px var(--sans);color:var(--fg2)}
+.cal-head h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cal-head p{margin-top:2px;font-size:15px;color:var(--fg2)}
+.cal-head .icon-btn{margin-left:auto;flex:none}
+.cal-body{overflow-y:auto;padding:22px 22px 26px;overscroll-behavior:contain}
+.cal-month{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cal-month h4{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.cal-month h4 span{color:var(--muted);font-weight:500}
+.cal-nav{display:flex;gap:6px}
+.cal-nav .icon-btn:disabled{opacity:.3;cursor:default;background:none}
+.cal-nav svg{width:18px;height:18px}
+.cal-wd{display:grid;grid-template-columns:repeat(7,1fr);padding:14px 0;border-bottom:1px solid var(--line);font:500 13px var(--sans);letter-spacing:.14em;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-top:14px}
+.cal-day{aspect-ratio:1/.95;min-height:40px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:16px;font-weight:500;background:var(--cell);color:var(--fg);transition:background .12s,transform .1s}
+.cal-day:hover:not(:disabled):not(.on){background:color-mix(in srgb,var(--cell) 80%,var(--fg) 12%)}
+.cal-day:active:not(:disabled){transform:scale(.97)}
+.cal-day:disabled{background:transparent;color:var(--muted);font-weight:400;cursor:default}
+.cal-day.on{background:var(--fg);color:var(--bg)}
+.cal-day .dot{width:5px;height:5px;border-radius:50%;background:currentColor;margin-top:-2px}
+.cal-day.blank{background:transparent;pointer-events:none}
+.slots-head{display:flex;align-items:center;justify-content:space-between;margin:30px 4px 12px}
+.slots-head .lbl{font-size:17px;font-weight:600}
+.slots-head .lbl small{font-size:13px;font-weight:500;margin-left:3px}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--cell)}
+.seg button{padding:5px 12px;border-radius:9px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.slots{display:grid;gap:8px}
+.slot{height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:15px;font-weight:500;transition:background .12s,border-color .12s}
+.slot:hover{background:var(--hover);border-color:var(--muted)}
+.slot.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.slots .none{padding:18px;text-align:center;font-size:14px;color:var(--muted)}
+@media(max-width:520px){.cal-head{padding:14px 16px}.cal-av{width:48px;height:48px;font-size:17px}.cal-body{padding:16px 14px 20px}.cal-wd{letter-spacing:.06em;font-size:11px}.cal-day{font-size:14px}}
 
 .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,8px);z-index:120;padding:9px 16px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -498,7 +540,7 @@ html.dark .sheet{background:#111}
 </div>
 
 <!-- Paleta de comandos / buscador -->
-<div class="ov" id="paletteOv" aria-hidden="true">
+<div class="ov dock" id="paletteOv" aria-hidden="true">
   <div class="sheet palette" role="dialog" aria-modal="true" aria-label="Buscador de comandos">
     <div class="plist" id="plist" role="listbox"></div>
     <div class="pbar">
@@ -510,7 +552,7 @@ html.dark .sheet{background:#111}
 </div>
 
 <!-- Ventana "Enviar una nota" (solo visual: no envía nada) -->
-<div class="ov" id="noteOv" aria-hidden="true">
+<div class="ov dock" id="noteOv" aria-hidden="true">
   <div class="sheet note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
     <div class="note-head">
       <div>
@@ -527,6 +569,36 @@ html.dark .sheet{background:#111}
     <div class="note-foot">
       <a href="mailto:tu@correo.com">Abrir app de correo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <button type="button" class="send" id="noteSend">Enviar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- Calendario "Llamada rápida" (solo visual: no agenda nada) -->
+<div class="ov center" id="calOv" aria-hidden="true">
+  <div class="sheet cal" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="cal-head">
+      <div class="cal-av">T</div>
+      <div>
+        <h3 id="calTitle">Llamada rápida con Tu Nombre</h3>
+        <p>Elige una hora que te funcione.</p>
+      </div>
+      <button type="button" class="icon-btn" id="calClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="cal-body" id="calBody">
+      <div class="cal-month">
+        <h4 id="calMonth"></h4>
+        <div class="cal-nav">
+          <button type="button" class="icon-btn" id="calPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="icon-btn" id="calNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="cal-wd"><span>DOM</span><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="slots-head">
+        <div class="lbl" id="slotLabel"></div>
+        <div class="seg" role="group" aria-label="Formato de hora"><button type="button" data-f="12" class="on">12 h</button><button type="button" data-f="24">24hs</button></div>
+      </div>
+      <div class="slots" id="slots"></div>
     </div>
   </div>
 </div>
@@ -854,16 +926,19 @@ document.getElementById('emailBtn').addEventListener('click', () => {
 
   /* ---------- abrir / cerrar ventanas ---------- */
   let lastFocus = null;
+  const anyOpen = () => ['paletteOv','noteOv','calOv'].some(id => $(id).classList.contains('open'));
   function openOv(ov, focusEl){
     lastFocus = document.activeElement;
     ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    document.body.classList.add('overlay-on');       // esconde la barra de abajo
     document.body.style.overflow = 'hidden';
     if (focusEl){ focusEl.focus({preventScroll:true}); setTimeout(() => { if (document.activeElement !== focusEl) focusEl.focus({preventScroll:true}); }, 30); }
   }
   function closeOv(ov, restore = true){
     ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
-    if (!$('paletteOv').classList.contains('open') && !$('noteOv').classList.contains('open')) document.body.style.overflow = '';
-    if (restore && lastFocus && lastFocus.focus) lastFocus.focus();
+    // pequeña espera: si enseguida se abre otra ventana, la barra no parpadea
+    setTimeout(() => { if (!anyOpen()){ document.body.classList.remove('overlay-on'); document.body.style.overflow = ''; } }, 120);
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
 
   /* ---------- comandos ---------- */
@@ -882,7 +957,7 @@ document.getElementById('emailBtn').addEventListener('click', () => {
       {g:'Acciones', icon:soundOn?'vol':'volx', label:soundOn?'Desactivar sonido de la carita':'Activar sonido de la carita', kw:'audio sound avatar', run:() => { soundOn = !soundOn; toast(soundOn ? 'Sonido activado (solo visual)' : 'Sonido desactivado'); }},
       {g:'Acciones', icon:'file',   label:'Descargar currículum', kw:'cv resume pdf', run:() => toast('Aquí iría tu currículum')},
       {g:'Acciones', icon:'mail',   label:'Enviar un mensaje', kw:'nota contacto message email', run:openNote},
-      {g:'Acciones', icon:'cal',    label:'Agendar una reunión', kw:'calendario cita meeting', run:() => toast('Aquí iría tu calendario')},
+      {g:'Acciones', icon:'cal',    label:'Agendar una reunión', kw:'calendario cita meeting', run:openCal},
       {g:'Acciones', icon:'copy',   label:'Copiar correo',     kw:'email mail', run:() => copyText(EMAIL, 'Correo copiado')},
       {g:'Acciones', icon:'up',     label:'Subir al inicio',   kw:'scroll top arriba', run:scrollTop},
       {g:'Explorar', icon:'music',  label:'Actividad de escucha en Spotify', kw:'musica music listening', run:() => toast('Aquí iría tu actividad de Spotify')},
@@ -958,10 +1033,92 @@ document.getElementById('emailBtn').addEventListener('click', () => {
     toast('Listo (esto es solo visual, no se envió nada)');
   });
 
+  /* ---------- calendario (solo visual) ---------- */
+  const calOv = $('calOv'), calGrid = $('calGrid'), slotsEl = $('slots');
+  const now0 = new Date(); const TODAY = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate());
+  const sameDay = (a, b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  const MAX_MONTHS = 3;                       // cuántos meses adelante se puede navegar
+  const WORK = {from: 9*60, to: 18*60, step: 15};   // horario de ejemplo: 9:00–18:00, cada 15 min
+  const cal = {y: TODAY.getFullYear(), m: TODAY.getMonth(), sel: null, fmt: 12, slot: null};
+
+  function slotsFor(d){
+    const out = [], n = new Date(), isToday = sameDay(d, n), nowMin = n.getHours()*60 + n.getMinutes();
+    for (let t = WORK.from; t <= WORK.to - WORK.step; t += WORK.step){ if (isToday && t <= nowMin) continue; out.push(t); }
+    return out;
+  }
+  function available(d){
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) return false;          // sin fines de semana
+    if (d < TODAY) return false;
+    return slotsFor(d).length > 0;
+  }
+  function fmtTime(t){
+    const h = Math.floor(t/60), m = String(t%60).padStart(2,'0');
+    if (cal.fmt === 24) return String(h).padStart(2,'0') + ':' + m;
+    return ((h % 12) || 12) + ':' + m + (h < 12 ? 'am' : 'pm');
+  }
+  const monthOffset = () => (cal.y - TODAY.getFullYear())*12 + cal.m - TODAY.getMonth();
+
+  function renderCal(){
+    const first = new Date(cal.y, cal.m, 1), days = new Date(cal.y, cal.m + 1, 0).getDate();
+    const name = first.toLocaleDateString('es', {month:'long'});
+    $('calMonth').innerHTML = `${name} <span>${cal.y}</span>`;
+    $('calPrev').disabled = monthOffset() <= 0;
+    $('calNext').disabled = monthOffset() >= MAX_MONTHS;
+    let html = '';
+    for (let i = 0; i < first.getDay(); i++) html += '<span class="cal-day blank"></span>';
+    for (let d = 1; d <= days; d++){
+      const date = new Date(cal.y, cal.m, d), ok = available(date);
+      const on = cal.sel && sameDay(date, cal.sel), isToday = sameDay(date, TODAY);
+      html += `<button type="button" class="cal-day${on?' on':''}" data-d="${d}" ${ok?'':'disabled'} aria-pressed="${!!on}">${d}${isToday?'<i class="dot"></i>':''}</button>`;
+    }
+    calGrid.innerHTML = html;
+    renderSlots();
+  }
+  function renderSlots(){
+    if (!cal.sel){ $('slotLabel').textContent = ''; slotsEl.innerHTML = ''; return; }
+    const wd = cal.sel.toLocaleDateString('es', {weekday:'short'}).replace('.','');
+    $('slotLabel').innerHTML = `${wd} <small>${cal.sel.getDate()}</small>`;
+    const list = slotsFor(cal.sel);
+    slotsEl.innerHTML = list.length
+      ? list.map(t => `<button type="button" class="slot${cal.slot===t?' on':''}" data-t="${t}">${fmtTime(t)}</button>`).join('')
+      : '<div class="none">No hay horarios disponibles este día</div>';
+  }
+  function firstAvailable(){
+    for (let i = 0; i < 120; i++){ const d = new Date(TODAY); d.setDate(TODAY.getDate() + i); if (available(d)) return d; }
+    return null;
+  }
+  function openCal(){
+    cal.sel = firstAvailable(); cal.slot = null;
+    const base = cal.sel || TODAY; cal.y = base.getFullYear(); cal.m = base.getMonth();
+    renderCal(); $('calBody').scrollTop = 0;
+    openOv(calOv, $('calClose'));
+  }
+  const closeCal = () => closeOv(calOv);
+  calGrid.addEventListener('click', e => {
+    const b = e.target.closest('.cal-day'); if (!b || b.disabled) return;
+    cal.sel = new Date(cal.y, cal.m, +b.dataset.d); cal.slot = null; renderCal();
+  });
+  slotsEl.addEventListener('click', e => {
+    const b = e.target.closest('.slot'); if (!b) return;
+    cal.slot = +b.dataset.t; renderSlots();
+    toast('Solo visual: no se agendó nada');       // aquí iría tu servicio de citas
+  });
+  $('calPrev').addEventListener('click', () => { if (monthOffset() > 0){ cal.m--; if (cal.m < 0){ cal.m = 11; cal.y--; } renderCal(); } });
+  $('calNext').addEventListener('click', () => { if (monthOffset() < MAX_MONTHS){ cal.m++; if (cal.m > 11){ cal.m = 0; cal.y++; } renderCal(); } });
+  document.querySelector('.seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cal.fmt = +b.dataset.f;
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+    renderSlots();
+  });
+  $('calClose').addEventListener('click', closeCal);
+  calOv.addEventListener('mousedown', e => { if (e.target === calOv) closeCal(); });
+
   /* ---------- barra flotante ---------- */
   $('pillMail').addEventListener('click', openNote);
   $('pillAbout').addEventListener('click', () => goTo('#education'));
-  $('pillCal').addEventListener('click', () => toast('Aquí iría tu calendario'));
+  $('pillCal').addEventListener('click', openCal);
 
   /* texto que rota dentro del buscador */
   const hints = ['Buscar en el portafolio…', '¿qué estás escuchando?', 'Escribe un comando…', 'Prueba: proyectos'];
@@ -975,6 +1132,7 @@ document.getElementById('emailBtn').addEventListener('click', () => {
     } else if (e.key === 'Escape'){
       if ($('paletteOv').classList.contains('open')) closePalette();
       else if ($('noteOv').classList.contains('open')) closeNote();
+      else if ($('calOv').classList.contains('open')) closeCal();
     }
   });
 })();

@@ -34,3 +34,10 @@ Todo el rostro está en el bloque `<!-- LA CARITA -->`. Para otro personaje, cam
 - los elementos con `data-pupil` (pupilas),
 - los grupos `#eyeL` / `#eyeR` con `data-cx` y `data-cy` (centro de cada ojo),
 - el grupo `#head` (es el que se inclina).
+
+## Buscador y ventana de nota
+- **Buscador (paleta de comandos):** `Ctrl/⌘ + K` o clic en la barra de abajo. Escribe para filtrar (ignora tildes y mayúsculas), `↑ ↓` para moverte, `Enter` para ejecutar, `Esc` para cerrar. Los comandos están en la función `getItems()` del script: añade o quita líneas ahí.
+- **Enlaces de redes:** tienen `openLink('#')`; cambia `'#'` por tu URL y se abrirá en otra pestaña.
+- **Ícono del mensaje:** abre la ventana "Enviar una nota". Es solo visual: no envía nada. Cambia `tu@correo.com` (variable `EMAIL` y el enlace `mailto:`) por tu correo.
+- **Calendario ("Llamada rápida"):** se abre con el ícono del calendario o con "Agendar una reunión" en el buscador. Es solo visual: puedes cambiar de mes, elegir un día y una hora y alternar 12 h / 24 h, pero no agenda nada. Los horarios de ejemplo (9:00–18:00 cada 15 min, lunes a viernes) están en la constante `WORK` del script.
+- **Posición de las ventanas:** el buscador y la nota aparecen abajo, donde estaba la barra, y la barra se esconde mientras están abiertas. Se cierran con `Esc`, con la X o haciendo clic fuera.
